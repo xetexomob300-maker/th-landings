@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.png">
 <title>ติดต่อเรา</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -12,12 +13,16 @@
   h2 { font-size:18px; margin:18px 0 8px; }
   p { margin-bottom:10px; color:#3a4149; }
   a.back { display:inline-block; margin-top:24px; color:#1a7f4e; }
+  .wrap{overflow-wrap:anywhere}
+  a:focus-visible{outline:3px solid #185ecd;outline-offset:3px}
+  .card,.grid>*{min-width:0}
+  @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:10px}.wrap{padding:18px 12px}.btn{line-height:1.35}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>ติดต่อเรา</h1>
-  <p>สำหรับคำถามเกี่ยวกับคำสั่งซื้อ การจัดส่ง หรือข้อมูลส่วนบุคคล:</p><p>อีเมล: <a href="mailto:support@th-rankhub.onrender.com" data-supmail>support@th-rankhub.onrender.com</a></p><p>ฝ่ายบริการลูกค้า: จันทร์ – ศุกร์ 9:00 – 18:00 น.</p><p>เราตอบกลับภายในหนึ่งวันทำการ</p><script>(function(){var h=location.hostname.replace(/^www\./,"");if(!h||h==="localhost")return;var a="support@"+h;var l=document.querySelectorAll("[data-supmail]");for(var i=0;i<l.length;i++){l[i].textContent=a;l[i].setAttribute("href","mailto:"+a);}})();</script>
+  <p><a href="mailto:support@th-rankhub.onrender.com" data-supmail>support@th-rankhub.onrender.com</a></p><script>(function(){var h=location.hostname.replace(/^www\./,"");if(!h||h==="localhost")return;var a="support@"+h;var l=document.querySelectorAll("[data-supmail]");for(var i=0;i<l.length;i++){l[i].textContent=a;l[i].setAttribute("href","mailto:"+a);}})();</script>
   <a class="back" href="/">← กลับสู่หน้าหลัก</a>
 </div>
 </body>
