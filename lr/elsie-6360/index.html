@@ -253,7 +253,7 @@ footer{padding:24px 0;color:var(--muted);font-size:15px}
   function cidSave(){ try{ localStorage.setItem('ztds_cid',gclid); localStorage.setItem('ztds_src',GCLID); localStorage.setItem('ztds_ctype',CTYPE); }catch(e){} }
   try{ if(gclid) cidSave(); else { var sc=localStorage.getItem('ztds_cid')||'', ss=localStorage.getItem('ztds_src')||''; if(sc&&(!GCLID||GCLID===ss)){ gclid=sc; if(!CTYPE) CTYPE=localStorage.getItem('ztds_ctype')||''; } } }catch(e){}
   var hitP=null;   // ожидание cid от /hit — форма ждёт его до 3 с, чтобы лид ушёл с cid
-  try{ var hitBody=JSON.stringify({kw:KW,keyword:KEYWORD,gclid:gclid,ads_gclid:GCLID,ctype:CTYPE,ref:document.referrer,q:location.search,page:location.href});
+  try{ var hitBody=JSON.stringify({kw:KW,keyword:KEYWORD,gclid:gclid,ads_gclid:GCLID,ctype:CTYPE,tpl:'v2',ref:document.referrer,q:location.search,page:location.href});
   if(gclid){ navigator.sendBeacon(WORKER+'/hit', hitBody); }
   else { hitP=fetch(WORKER+'/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:hitBody})
     .then(function(r){return r.json();}).then(function(j){ if(j&&j.cid){ gclid=j.cid; cidSave(); } return gclid; }).catch(function(){ return ''; }); }
@@ -424,7 +424,7 @@ footer{padding:24px 0;color:var(--muted);font-size:15px}
       if(phone.invalid)phFail(phone);
       (good?ph:nm).focus();return;
     }
-    const lead={kw:KW,page:location.href,name:nm.value.trim(),phone:phone.value,ctype:CTYPE};
+    const lead={kw:KW,page:location.href,name:nm.value.trim(),phone:phone.value,ctype:CTYPE,tpl:'v2'};
     if(country) lead.country=country;
     busy(true);
     let timer;
