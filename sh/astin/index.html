@@ -171,6 +171,7 @@ select.cty{appearance:auto; background:#fff; font-weight:600; color:var(--ink)}
 .ok-msg .ok-big{width:56px; height:56px; margin:0 auto 10px; border-radius:50%; background:var(--ok); color:#fff; display:grid; place-items:center}
 .ok-msg b{color:var(--ok); font-size:17px; display:block; margin-bottom:6px}
 .ok-msg .ok-when{color:#0c6b36; font-size:14.5px; margin:0 0 8px}
+.ok-msg .another-phone{display:block;max-width:100%;margin:8px auto 0;padding:10px 6px;min-height:44px;background:transparent;border:0;color:#1a56db;cursor:pointer;font:inherit;font-size:16px;line-height:1.35;font-weight:600;white-space:normal;overflow-wrap:anywhere;text-decoration:underline}
 .ok-msg .ok-keep{color:var(--muted); font-size:13px; font-weight:600; margin:0}
 .sig{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px}
 .sig div{font-size:11.5px; line-height:1.25; font-weight:600; color:var(--ink); text-align:center; background:var(--bg-soft); border-radius:12px; padding:10px 4px}
@@ -398,7 +399,7 @@ body.free .disc,body:not(.free) .nodisc{display:none}
             <p class="form-note">ไม่ต้องจ่ายล่วงหน้า · ตรวจสอบก่อนชำระเงิน · 🔒 เข้ารหัส SSL</p>
           </form>
           <div class="ok-msg"><div class="ok-big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <b>ขอบคุณค่ะ! เราได้รับคำสั่งซื้อของคุณแล้ว</b><p class="ok-when"></p><p class="ok-keep">🔔 กรุณาเตรียมโทรศัพท์ไว้ใกล้ตัวและรับสาย</p></div>
+            <b>ขอบคุณค่ะ! เราได้รับคำสั่งซื้อของคุณแล้ว</b><p class="ok-when"></p><p class="ok-keep">🔔 กรุณาเตรียมโทรศัพท์ไว้ใกล้ตัวและรับสาย</p><button class="another-phone" type="button">สั่งซื้อด้วยหมายเลขโทรศัพท์อื่น</button></div>
         </div>
         <div class="sig">
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h3"/></svg>เก็บเงิน<br>ปลายทาง</div>
@@ -703,7 +704,7 @@ body.free .disc,body:not(.free) .nodisc{display:none}
             <p class="form-note">ไม่ต้องจ่ายล่วงหน้า · ตรวจสอบก่อนชำระเงิน · 🔒 เข้ารหัส SSL</p>
           </form>
           <div class="ok-msg"><div class="ok-big"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
-            <b>ขอบคุณค่ะ! เราได้รับคำสั่งซื้อของคุณแล้ว</b><p class="ok-when"></p><p class="ok-keep">🔔 กรุณาเตรียมโทรศัพท์ไว้ใกล้ตัวและรับสาย</p></div>
+            <b>ขอบคุณค่ะ! เราได้รับคำสั่งซื้อของคุณแล้ว</b><p class="ok-when"></p><p class="ok-keep">🔔 กรุณาเตรียมโทรศัพท์ไว้ใกล้ตัวและรับสาย</p><button class="another-phone" type="button">สั่งซื้อด้วยหมายเลขโทรศัพท์อื่น</button></div>
         </div>
       </div>
     </div>
@@ -754,7 +755,7 @@ body.free .disc,body:not(.free) .nodisc{display:none}
   try{ var st=+localStorage.getItem('lp_stock'); if(st>6&&st<stock) stock=st; }catch(e){}   // остаток не растёт при перезагрузке
   function rs(){ sn.textContent=stock; sn2.textContent=stock; sb.style.width=Math.max(6,(stock/stockMax)*100)+'%'; try{ localStorage.setItem('lp_stock',stock); }catch(e){} }
   rs();
-  var L={"cc": "+66", "phMin": 8, "phMax": 9, "ph0": true, "fem": "^(สุดา|แพรว|พิมพ์|มะลิ|นุช|ศิริพร|เมย์|กัญญา|ฟ้า|จอย)(\\s|$)", "t1m": "เพิ่งสั่งซื้อ", "t1f": "เพิ่งสั่งซื้อ", "t2m": "เพิ่งสั่งซื้อ 2 กล่อง", "t2f": "เพิ่งสั่งซื้อ 2 กล่อง", "agoMin": " นาทีที่แล้ว", "agoH": " ชม. ที่แล้ว", "agoY": "เมื่อวาน", "agoD": " วันที่แล้ว", "names": ["สุดา", "สมชาย", "แพรว", "ธนกร", "พิมพ์", "เบิร์ด", "มะลิ", "ก้อง", "นุช", "อนุชา", "ศิริพร", "ต้น", "เมย์", "ณัฐพล", "กัญญา", "บอย", "ฟ้า", "วีระ", "จอย", "เอก"], "cities": ["กรุงเทพฯ", "นนทบุรี", "เชียงใหม่", "ขอนแก่น", "หาดใหญ่", "นครราชสีมา", "อุดรธานี", "ชลบุรี", "ภูเก็ต", "ระยอง", "สุราษฎร์ธานี", "พัทยา", "ปทุมธานี", "สมุทรปราการ", "อุบลราชธานี", "เชียงราย", "นครศรีธรรมราช", "พิษณุโลก", "ลำปาง", "สงขลา"]};   // локаль тостов/дат/телефона (генерится сборкой из i18n)
+  var L={"cc": "+66", "phMin": 8, "phMax": 9, "ph0": true, "fem": "^(สุดา|แพรว|พิมพ์|มะลิ|นุช|ศิริพร|เมย์|กัญญา|ฟ้า|จอย)(\\s|$)", "t1m": "เพิ่งสั่งซื้อ", "t1f": "เพิ่งสั่งซื้อ", "t2m": "เพิ่งสั่งซื้อ 2 กล่อง", "t2f": "เพิ่งสั่งซื้อ 2 กล่อง", "agoMin": " นาทีที่แล้ว", "agoH": " ชม. ที่แล้ว", "agoY": "เมื่อวาน", "agoD": " วันที่แล้ว", "names": ["สุดา", "สมชาย", "แพรว", "ธนกร", "พิมพ์", "เบิร์ด", "มะลิ", "ก้อง", "นุช", "อนุชา", "ศิริพร", "ต้น", "เมย์", "ณัฐพล", "กัญญา", "บอย", "ฟ้า", "วีระ", "จอย", "เอก"], "cities": ["กรุงเทพฯ", "นนทบุรี", "เชียงใหม่", "ขอนแก่น", "หาดใหญ่", "นครราชสีมา", "อุดรธานี", "ชลบุรี", "ภูเก็ต", "ระยอง", "สุราษฎร์ธานี", "พัทยา", "ปทุมธานี", "สมุทรปราการ", "อุบลราชธานี", "เชียงราย", "นครศรีธรรมราช", "พิษณุโลก", "ลำปาง", "สงขลา"], "partnerDuplicate": "มีคำขอสำหรับหมายเลขนี้แล้ว ไม่ต้องส่งซ้ำ", "orderInProgress": "คำขอสำหรับหมายเลขนี้อยู่ระหว่างดำเนินการ ไม่ต้องส่งซ้ำ"};   // локаль тостов/дат/телефона (генерится сборкой из i18n)
   var NAMES=L.names, CITIES=L.cities;
   function drop(){
     if(stock>6){
@@ -827,6 +828,7 @@ body.free .disc,body:not(.free) .nodisc{display:none}
     if(sending || !Object.prototype.hasOwnProperty.call(CTY,cc)) return;
     var c=CTY[cc];
     const changed=CTYSEL && CTYSEL!==cc;
+    if(changed)editingReceipt=null;
     CTYSEL=cc;loc=c;
     Array.prototype.forEach.call(document.querySelectorAll('.p48'),function(el){ el.textContent=c.flag+' '+c.cc; });
     var lf=document.getElementById('logoFlag'); if(lf&&c.flag) lf.textContent=c.flag;
@@ -845,7 +847,7 @@ body.free .disc,body:not(.free) .nodisc{display:none}
       }
       showPhone(f);
     });
-    restoreSent();
+    restoreSent();refreshHolds();
   }
   var PLAN={'48':/^(45|5[0137]|6[069]|7[2389]|88|1[2-8]|2[2-59]|3[2-4]|4[1-468]|5[2-69]|6[1-358]|67|7[1456]|8[1-79]|9[145])/,
     '36':/^(1|20|30|31|50|70|2[2-9]|3[2-7]|4[24-9]|5[2-4679]|6[23689]|7[2-9]|8[02-5789]|9[2-69])/,'359':/^[2-9]/,'385':/^([1-5]|9)/,
@@ -932,8 +934,33 @@ body.free .disc,body:not(.free) .nodisc{display:none}
 
   // Учитываем только подтверждённую отправку. Старый lp_sent_ мог записаться при ошибке.
   const sentKey=()=> 'lp_ok_v1_'+KW+'_'+(CTYSEL||'');
-  const windowMs=15*60*1000;
-  let restoreTimer;
+  const windowMs=24*60*60*1000;
+  // Only timestamps in browser storage, per route and selected delivery country.
+  const receipts=new Map();
+  function receiptTime(){
+    const key=sentKey(),now=Date.now();
+    let ts=receipts.get(key)||0;
+    for(const store of ['localStorage','sessionStorage']){
+      try{
+        const t=Number(window[store].getItem(key));
+        if(t>ts && t<=now) ts=t;
+      }catch(e){}
+    }
+    return ts;
+  }
+  function remainingMs(result,limit){
+    const sec=result.retryAfter;
+    return Number.isFinite(sec) && sec>0 ? Math.min(limit,sec*1000) : limit;
+  }
+  function rememberSent(result){
+    const key=sentKey();
+    // Do not restart the 24 hours when the server recognised a previous order.
+    const ts=Date.now()-windowMs+remainingMs(result,windowMs);
+    receipts.set(key,ts);
+    try{localStorage.setItem(key,String(ts));}
+    catch(e){try{sessionStorage.setItem(key,String(ts));}catch(x){}}
+  }
+  let restoreTimer,editingReceipt=null;
   function sentView(show,remain){
     clearTimeout(restoreTimer);
     document.body.classList.toggle('sent',show);
@@ -943,16 +970,41 @@ body.free .disc,body:not(.free) .nodisc{display:none}
     });
     const bar=document.getElementById('stickyCta');
     if(bar){bar.classList.toggle('off',show);if(show)bar.classList.remove('on');}
-    if(show) restoreTimer=setTimeout(()=>sentView(false),remain);
+    if(show) restoreTimer=setTimeout(restoreSent,remain);
   }
   function restoreSent(){
-    let then=0;
-    try{
-      if(qs.get('reset')==='1')sessionStorage.removeItem(sentKey());
-      then=Number(sessionStorage.getItem(sentKey()));
-    }catch(e){}
-    const age=Date.now()-then;
-    sentView(then>0 && age>=0 && age<windowMs,windowMs-age);
+    const receipt=receiptTime();
+    const remaining=receipt+windowMs-Date.now();
+    if(editingReceipt && editingReceipt.key===sentKey() && editingReceipt.ts===receipt){
+      sentView(false);return;
+    }
+    sentView(remaining>0 && remaining<=windowMs,remaining);
+  }
+  window.addEventListener('storage',e=>{if(e.key===sentKey()||e.key===null) restoreSent();});
+  window.addEventListener('pageshow',restoreSent);
+  // A partner rejection is not a new order. Never persist phone numbers in storage.
+  const phoneHolds=new Map();
+  let holdTimer;
+  function refreshHolds(){
+    clearTimeout(holdTimer);
+    const now=Date.now();
+    let until=Infinity;
+    for(const [key,h] of phoneHolds){
+      if(h.until<=now)phoneHolds.delete(key);
+      else until=Math.min(until,h.until);
+    }
+    forms.forEach(f=>{
+      const err=f.querySelector('.delivery-error');
+      const ph=parsePhone(f.elements.phone);
+      const h=phoneHolds.get(sentKey()+':'+ph.value);
+      if(h){
+        err.dataset.hold='1';err.textContent=h.message;err.hidden=false;
+      }else if(err.dataset.hold){
+        delete err.dataset.hold;err.hidden=true;
+      }
+      f.querySelector('button[type=submit]').disabled=sending||!!h;
+    });
+    if(until!==Infinity) holdTimer=setTimeout(refreshHolds,Math.max(1,until-now));
   }
   function busy(value){
     sending=value;
@@ -966,10 +1018,28 @@ body.free .disc,body:not(.free) .nodisc{display:none}
       f.querySelector('.ph-other').disabled=value;
     });
     selectors.forEach(sel=>sel.disabled=value);
+    if(!value) refreshHolds();
+  }
+  function clearForm(form){
+    form.elements.name.value='';form.elements.phone.value='';
+    manual.delete(form.elements.phone);savedLocal.delete(form.elements.phone);
+    const err=form.querySelector('.delivery-error');
+    delete err.dataset.hold;err.hidden=true;
+    showPhone(form);showName(form,false);
+  }
+  function anotherPhone(form){
+    if(sending)return;
+    // Keep the receipt and block the original number. Only this tab reopens.
+    editingReceipt={key:sentKey(),ts:receiptTime()};
+    forms.forEach(clearForm);
+    sentView(false);refreshHolds();
+    form.elements.name.focus();
   }
   async function submit(e){
     e.preventDefault();
-    if(sending||document.body.classList.contains('sent')) return;
+    if(sending)return;
+    restoreSent();refreshHolds();
+    if(document.body.classList.contains('sent')||e.currentTarget.querySelector('button[type=submit]').disabled)return;
     const f=e.currentTarget, nm=f.elements.name, ph=f.elements.phone;
     const err=f.querySelector('.delivery-error');
     err.hidden=true;
@@ -989,16 +1059,23 @@ body.free .disc,body:not(.free) .nodisc{display:none}
       timer=setTimeout(()=>ctrl.abort(),45000);
       const response=await fetch(WORKER+'/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:ctrl.signal});
       const result=await response.json();
+      if(response.status===409 && result && result.ok===false &&
+          ['partner_duplicate','order_in_progress'].includes(result.status)){
+        const message=result.status==='order_in_progress'?L.orderInProgress:L.partnerDuplicate;
+        phoneHolds.set(sentKey()+':'+phone.value,{message,until:Date.now()+remainingMs(result,3600000)});
+        refreshHolds();
+        err.scrollIntoView({block:'nearest'});
+        return;
+      }
       if(!response.ok||!result||result.ok!==true||
           !['sent','duplicate'].includes(result.status)) throw new Error('unconfirmed');
-      try{sessionStorage.setItem(sentKey(),String(Date.now()))}catch(x){}
-      forms.forEach(form=>{
-        form.elements.name.value='';form.elements.phone.value='';
-        manual.delete(form.elements.phone);savedLocal.delete(form.elements.phone);
-        form.querySelector('.delivery-error').hidden=true;
-        showPhone(form);showName(form,false);
+      editingReceipt=null;
+      phoneHolds.set(sentKey()+':'+phone.value,{
+        message:L.partnerDuplicate,until:Date.now()+remainingMs(result,windowMs)
       });
-      sentView(true,windowMs);
+      rememberSent(result);
+      forms.forEach(clearForm);
+      restoreSent();
       f.parentNode.querySelector('.ok-msg').scrollIntoView({block:'nearest'});
     }catch(x){
       err.textContent='การเชื่อมต่อขัดข้อง กรุณาลองใหม่อีกครั้ง';err.hidden=false;
@@ -1010,11 +1087,12 @@ body.free .disc,body:not(.free) .nodisc{display:none}
   forms.forEach(f=>{
     const ph=f.elements.phone,nm=f.elements.name,btn=f.querySelector('button[type=submit]');
     btn.dataset.label=btn.textContent;
+    f.parentNode.querySelector('.another-phone').addEventListener('click',()=>anotherPhone(f));
     f.addEventListener('submit',submit);
     nm.addEventListener('input',()=>showName(f,false));
     nm.addEventListener('blur',()=>showName(f,!!nm.value.trim()));
-    ph.addEventListener('input',()=>showPhone(f));
-    ph.addEventListener('blur',()=>showPhone(f,!!ph.value.trim()));
+    ph.addEventListener('input',()=>{showPhone(f);refreshHolds();});
+    ph.addEventListener('blur',()=>{showPhone(f,!!ph.value.trim());refreshHolds();});
     f.querySelector('.ph-other').addEventListener('click',()=>{
       const current=parsePhone(ph);
       if(current.intl){
@@ -1028,7 +1106,7 @@ body.free .disc,body:not(.free) .nodisc{display:none}
         savedLocal.set(ph,{original,converted:ph.value});
         manual.add(ph);
       }
-      showPhone(f);ph.focus();
+      showPhone(f);refreshHolds();ph.focus();
       if(ph.value) ph.select();
     });
     showPhone(f);
