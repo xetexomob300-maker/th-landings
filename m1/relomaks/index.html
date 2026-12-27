@@ -337,6 +337,20 @@ body.free .disc,body:not(.free) .nodisc{display:none}
 .proof i{font-style:normal}
 @media(max-width:860px){.hero-grid>#buy>.proof{order:2; margin:0 0 6px} .proof{font-size:12.5px; gap:4px 12px}}
 .order .proof{color:#b7c3d6; margin-top:8px} .order .proof span:first-child{color:#fff}
+/* Keep translated text inside the available column. */
+.hero-grid>*, .hero-grid>#buy>*, .order-grid>*, .review{min-width:0}
+.proof span{min-width:0; max-width:100%; white-space:normal}
+.proof span, .review, .logo, .hero h1, .order h2, .sig div{overflow-wrap:anywhere}
+.top-inner{height:auto; min-height:60px}
+.logo>span:last-child{line-height:1.2; padding-block:4px}
+.logo small{line-height:1.5}
+.review .head{flex-wrap:wrap; row-gap:4px}
+.review .head>div:not(.avatar){flex:1 1 106px; min-width:0}
+.review .name .src{flex:none}
+.review .verified{max-width:100%; white-space:normal}
+@media(min-width:821px) and (max-width:999px){
+  .reviews{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* photo-fit */@media(max-width:380px){.hero-grid{grid-template-columns:minmax(0,1fr)}.wrap{overflow-wrap:anywhere}.review,.hero-grid>*,.hero-grid .left{min-width:0}.proof span{min-width:0;white-space:normal}.product-card .disc-ribbon{top:5px;right:6px;padding:3px 8px;font-size:12px;line-height:1.25}}.product-card .disc-ribbon{top:5px;right:6px;padding:3px 8px;font-size:12px;line-height:1.25}.product-card img{margin-top:22px}/* end-fit */</style>
 </head>
 <body>
